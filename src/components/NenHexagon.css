@@ -1,0 +1,77 @@
+.nen-hex {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nen-hex__ring {
+  fill: none;
+  stroke: var(--gold-dim);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.nen-hex__ring:first-child {
+  stroke: var(--gold);
+  stroke-width: 2;
+  opacity: 0.9;
+}
+
+.nen-hex__spoke {
+  stroke: var(--gold-dim);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.nen-hex__spoke.is-active {
+  stroke: var(--gold-bright);
+  stroke-width: 2.5;
+  opacity: 0.9;
+}
+
+.nen-hex__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nen-pulse 3s ease-in-out infinite;
+}
+
+/* Quando c'è una categoria evidenziata, le altre si attenuano */
+.nen-hex--focus .nen-hex__dot:not(.is-active) {
+  animation: none;
+  opacity: 0.3;
+}
+
+.nen-hex__dot.is-active {
+  transform: scale(1.8);
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: nen-pulse-active 2s ease-in-out infinite;
+}
+
+@keyframes nen-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes nen-pulse-active {
+  0%,
+  100% {
+    transform: scale(1.6);
+  }
+  50% {
+    transform: scale(2.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nen-hex__dot,
+  .nen-hex__dot.is-active {
+    animation: none;
+  }
+}

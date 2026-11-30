@@ -1,0 +1,102 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.hero__title {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  margin-bottom: 1rem;
+}
+
+.hero__lead {
+  color: var(--text-muted);
+  max-width: 52ch;
+  font-size: 1.1rem;
+  margin: 0 0 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero__visual {
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+}
+
+.btn--solid {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.btn--solid:hover {
+  background: var(--gold-bright);
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  padding-bottom: 5rem;
+}
+
+.section-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.section-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-4px);
+  text-decoration: none;
+}
+
+.section-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.section-card__title {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.section-card__text {
+  flex: 1;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.section-card__cta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero__visual {
+    max-width: 300px;
+  }
+}

@@ -1,0 +1,121 @@
+/* ===== Design tokens ===== */
+:root {
+  /* superfici */
+  --bg: #0a0c11;
+  --bg-elevated: #10131a;
+  --surface: #161a23;
+  --surface-hover: #1c212d;
+  --border: #262c3a;
+
+  /* oro Hunter */
+  --gold: #c9a24a;
+  --gold-bright: #e8c872;
+  --gold-dim: #8a6f32;
+
+  /* testo */
+  --text: #ebe8df;
+  --text-muted: #9198a8;
+
+  /* stati */
+  --success: #4caf7d;
+  --danger: #d9534f;
+
+  /* categorie Nen (colori nostri, cambiali pure) */
+  --nen-potenziamento: #e4572e;
+  --nen-trasformazione: #3fc1a5;
+  --nen-emissione: #3ea6e8;
+  --nen-manipolazione: #8e6bd8;
+  --nen-materializzazione: #e0679a;
+  --nen-specializzazione: #cfd6e4;
+
+  /* font */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* misure */
+  --radius: 10px;
+  --max-width: 1200px;
+  --shadow-gold: 0 0 24px rgba(201, 162, 74, 0.18);
+}
+
+/* ===== Reset minimo ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 162, 74, 0.14), transparent),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+
+/* ===== Tipografia ===== */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 1rem;
+}
+
+/* ===== Layout e componenti base ===== */
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+  text-decoration: none;
+  box-shadow: var(--shadow-gold);
+}
