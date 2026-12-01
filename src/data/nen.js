@@ -31,6 +31,13 @@ export const categorieNen = [
   },
 ]
 
+// Per i personaggi che non usano il Nen o il cui tipo non è stato rivelato
+export const nenNessuna = {
+  id: "nessuna",
+  label: "Non nota",
+  descrizione: "Il personaggio non usa il Nen oppure la sua categoria non è mai stata rivelata.",
+}
+
 export function getNen(id) {
-  return categorieNen.find((categoria) => categoria.id === id)
+  return categorieNen.find((categoria) => categoria.id === id) ?? nenNessuna
 }

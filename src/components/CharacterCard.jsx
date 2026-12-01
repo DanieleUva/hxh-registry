@@ -13,7 +13,7 @@ function CharacterCard({ personaggio }) {
       <p className="card__number">Licenza N° {personaggio.numero}</p>
 
       <div className="card__top">
-        <Avatar nome={personaggio.nome} />
+        <Avatar id={personaggio.id} nome={personaggio.nome} dimensione={84} />
         <div>
           <h2 className="card__name">{personaggio.nome}</h2>
           <p className="card__role">{personaggio.ruolo}</p>
@@ -28,7 +28,7 @@ function CharacterCard({ personaggio }) {
       <p className="card__excerpt">{personaggio.storia}</p>
 
       <p className="card__hatsu">
-        Hatsu · <strong>{personaggio.poteri[0].nome}</strong>
+        Hatsu · <strong>{personaggio.poteri[0]?.nome ?? 'Non catalogato'}</strong>
       </p>
 
       <ul className="tags">

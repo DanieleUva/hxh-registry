@@ -2,7 +2,7 @@ import { useState } from 'react'
 import PageIntro from '../components/PageIntro'
 import CharacterCard from '../components/CharacterCard'
 import { personaggi, affiliazioni, STATI } from '../data/personaggi'
-import { categorieNen } from '../data/nen'
+import { categorieNen, nenNessuna } from '../data/nen'
 import './Registro.css'
 
 // Ignora maiuscole e accenti, così "Zoldyck" e "zoldyck" sono la stessa cosa
@@ -13,7 +13,7 @@ function normalizza(testo) {
     .replace(/[\u0300-\u036f]/g, '')
 }
 
-const opzioniNen = [{ id: 'tutti', label: 'Tutti' }, ...categorieNen]
+const opzioniNen = [{ id: 'tutti', label: 'Tutti' }, ...categorieNen, nenNessuna]
 
 function Registro() {
   const [ricerca, setRicerca] = useState('')

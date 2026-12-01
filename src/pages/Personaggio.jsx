@@ -36,7 +36,7 @@ function Personaggio() {
       </Link>
 
       <header className="scheda__head">
-        <Avatar nome={p.nome} dimensione={104} />
+        <Avatar id={p.id} nome={p.nome} dimensione={130} />
         <div>
           <p className="eyebrow">Licenza N° {p.numero}</p>
           <h1 className="scheda__name">{p.nome}</h1>
@@ -60,17 +60,19 @@ function Personaggio() {
             <p>{p.storia}</p>
           </section>
 
-          <section className="blocco">
-            <h2 className="blocco__title">Hatsu</h2>
-            <ul className="poteri">
-              {p.poteri.map((potere) => (
-                <li key={potere.nome} className="potere">
-                  <h3 className="potere__name">{potere.nome}</h3>
-                  <p className="potere__text">{potere.descrizione}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {p.poteri.length > 0 && (
+            <section className="blocco">
+              <h2 className="blocco__title">Hatsu</h2>
+              <ul className="poteri">
+                {p.poteri.map((potere) => (
+                  <li key={potere.nome} className="potere">
+                    <h3 className="potere__name">{potere.nome}</h3>
+                    <p className="potere__text">{potere.descrizione}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="blocco">
             <h2 className="blocco__title">Affiliazioni</h2>
