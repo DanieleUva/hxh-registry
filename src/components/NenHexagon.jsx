@@ -3,7 +3,7 @@ import './NenHexagon.css'
 
 const CENTRO = 200
 const RAGGIO = 150
-const RAGGIO_ETICHETTE = 165
+const RAGGIO_ETICHETTE = 185
 
 // Ordine dei vertici, dall'alto in senso orario
 const NEN = [
@@ -47,7 +47,7 @@ function NenHexagon({ evidenzia = null, valori = null, etichette = false }) {
   return (
     <svg
       className={`nen-hex ${evidenzia ? 'nen-hex--focus' : ''}`}
-      viewBox={etichette ? '-60 -15 560 430' : '0 0 400 400'}
+      viewBox={etichette ? '-70 -35 580 470' : '0 0 400 400'}
       role="img"
       aria-label={descrizione}
     >

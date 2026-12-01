@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import Avatar from '../components/Avatar'
 import { NenBadge, StatoBadge } from '../components/Badges'
 import NenHexagon from '../components/NenHexagon'
+import LuoghiCollegati from '../components/LuoghiCollegati'
 import NotFound from './NotFound'
 import { personaggi } from '../data/personaggi'
 import { categorieNen, getNen } from '../data/nen'
@@ -125,7 +126,9 @@ function Personaggio() {
                 ))}
               </ul>
             </section>
-          )}
+                    )}
+
+          <LuoghiCollegati idPersonaggio={p.id} />
         </aside>
       </div>
 
