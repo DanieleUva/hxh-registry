@@ -47,6 +47,42 @@
   animation: nen-pulse-active 2s ease-in-out infinite;
 }
 
+/* ===== Area delle percentuali (Laboratorio) ===== */
+.nen-hex__area {
+  fill: color-mix(in srgb, var(--nen, var(--gold)) 22%, transparent);
+  stroke: var(--nen, var(--gold));
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: d 0.5s ease, fill 0.3s, stroke 0.3s;
+}
+
+.nen-hex__value {
+  fill: var(--nen, var(--gold));
+  stroke: var(--bg);
+  stroke-width: 2;
+  transition: transform 0.5s ease;
+}
+
+/* ===== Etichette ===== */
+.nen-hex__label-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  fill: var(--text-muted);
+}
+
+.nen-hex__label-pct {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.nen-hex__label.is-active .nen-hex__label-name {
+  fill: var(--gold-bright);
+}
+
 @keyframes nen-pulse {
   0%,
   100% {
@@ -73,5 +109,9 @@
   .nen-hex__dot,
   .nen-hex__dot.is-active {
     animation: none;
+  }
+  .nen-hex__area,
+  .nen-hex__value {
+    transition: none;
   }
 }
